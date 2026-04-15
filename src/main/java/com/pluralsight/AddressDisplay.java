@@ -29,4 +29,21 @@ public class AddressDisplay {
         return scanner.nextLine();
     }
 
+
+    public static StringBuilder createAddress(String addressType, String street, String city, String state, String zip) {
+        StringBuilder billingAddress = new StringBuilder();
+
+        billingAddress.append(addressType);
+        billingAddress.append(" Address:\n");
+        billingAddress.append(street);
+        billingAddress.append("\n");
+        billingAddress.append(city);
+        billingAddress.append(", ");
+        billingAddress.append(state);
+        billingAddress.append(" ");
+        billingAddress.append(zip);
+        return billingAddress;
+
+    }
+
 }

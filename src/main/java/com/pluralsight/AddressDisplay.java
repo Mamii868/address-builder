@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class AddressDisplay {
     static Scanner scanner = new Scanner(System.in);
-    static StringBuilder addresses = new StringBuilder();
 
     public static void main(String[] args) {
 
@@ -14,15 +13,22 @@ public class AddressDisplay {
         String billingStreet = getInput("Billing Street: ");
         String billingCity = getInput("Billing City: ");
         String billingState = getInput("Billing State: ");
-
 //      Zip is purposefully a string in case user inputs zip+4
         String billingZip = getInput("Billing Zip: ");
+
+        StringBuilder builtBillingAddress = createAddress("Billing", billingStreet, billingCity, billingState, billingZip);
 
         String shippingStreet = getInput("Shipping Street: ");
         String shippingCity = getInput("Shipping City: ");
         String shippingState = getInput("Shipping State: ");
         String shippingZip = getInput("Shipping Zip: ");
+
+        StringBuilder builtShippingAddress = createAddress("Shipping", shippingStreet, shippingCity, shippingState, shippingZip);
+
+        System.out.println("\n");
+        displayAddresses(name, builtBillingAddress, builtShippingAddress);
     }
+
 
     public static String getInput(String message) {
         System.out.print(message);
@@ -44,6 +50,19 @@ public class AddressDisplay {
         billingAddress.append(zip);
         return billingAddress;
 
+    }
+
+    public static void displayAddresses(String name, StringBuilder billingAddress, StringBuilder shippingAddress) {
+        StringBuilder addresses;
+        addresses = new StringBuilder();
+
+        addresses.append(name);
+        addresses.append("\n \n");
+        addresses.append(billingAddress);
+        addresses.append("\n \n");
+        addresses.append(shippingAddress);
+
+        System.out.println(addresses);
     }
 
 }

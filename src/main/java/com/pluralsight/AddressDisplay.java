@@ -13,7 +13,7 @@ public class AddressDisplay {
         String billingStreet = getInput("Billing Street: ");
         String billingCity = getInput("Billing City: ");
         String billingState = getInput("Billing State: ");
-//      Zip is purposefully a string in case user inputs zip+4
+//      Zip is purposefully a string in case the user inputs zip+4
         String billingZip = getInput("Billing Zip: ");
 
         StringBuilder builtBillingAddress = createAddress("Billing", billingStreet, billingCity, billingState, billingZip);
